@@ -1,0 +1,31 @@
+{
+  "name": "Dreamers.Dialogue.PerformanceTests",
+  "rootNamespace": "Dreamers.Dialogue.PerformanceTests",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Unity.PerformanceTesting"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS",
+    "DREAMERS_DIALOGUE_PERFORMANCE_TESTS"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.test-framework.performance",
+      "expression": "1.0.0",
+      "define": "DREAMERS_DIALOGUE_PERFORMANCE_TESTS"
+    }
+  ],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

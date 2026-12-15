@@ -1,0 +1,32 @@
+{
+  "name": "Dreamers.Dialogue.Entities.Tests",
+  "rootNamespace": "Dreamers.Dialogue.Entities.Tests",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Dreamers.Dialogue.Entities",
+    "Unity.Entities"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS",
+    "DREAMERS_DIALOGUE_ENTITIES"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.entities",
+      "expression": "1.0.0",
+      "define": "DREAMERS_DIALOGUE_ENTITIES"
+    }
+  ],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

@@ -41,37 +41,65 @@ for (const assembly of coreAssemblies) {
 }
 
 const optionalIntegrations = [
-  ['Integrations/InputSystem/Dreamers.Dialogue.InputSystem.asmdef', 'Dreamers.Dialogue.InputSystem', 'com.unity.inputsystem', 'Unity.InputSystem'],
-  ['Integrations/Entities/Dreamers.Dialogue.Entities.asmdef', 'Dreamers.Dialogue.Entities', 'com.unity.entities', 'Unity.Entities'],
-  ['Integrations/Localization/Dreamers.Dialogue.Localization.asmdef', 'Dreamers.Dialogue.Localization', 'com.unity.localization', 'Unity.Localization'],
-  ['Integrations/Addressables/Dreamers.Dialogue.Addressables.asmdef', 'Dreamers.Dialogue.Addressables', 'com.unity.addressables', 'Unity.Addressables'],
-  ['Integrations/Timeline/Dreamers.Dialogue.Timeline.asmdef', 'Dreamers.Dialogue.Timeline', 'com.unity.timeline', 'Unity.Timeline']
+  ['Integrations/InputSystem/Dreamers.Dialogue.InputSystem.asmdef', 'Dreamers.Dialogue.InputSystem', 'com.unity.inputsystem', 'Unity.InputSystem', 'DREAMERS_DIALOGUE_INPUT_SYSTEM'],
+  ['Integrations/Entities/Dreamers.Dialogue.Entities.asmdef', 'Dreamers.Dialogue.Entities', 'com.unity.entities', 'Unity.Entities', 'DREAMERS_DIALOGUE_ENTITIES'],
+  ['Integrations/Localization/Dreamers.Dialogue.Localization.asmdef', 'Dreamers.Dialogue.Localization', 'com.unity.localization', 'Unity.Localization', 'DREAMERS_DIALOGUE_LOCALIZATION'],
+  ['Integrations/Addressables/Dreamers.Dialogue.Addressables.asmdef', 'Dreamers.Dialogue.Addressables', 'com.unity.addressables', 'Unity.Addressables', 'DREAMERS_DIALOGUE_ADDRESSABLES'],
+  ['Integrations/Timeline/Dreamers.Dialogue.Timeline.asmdef', 'Dreamers.Dialogue.Timeline', 'com.unity.timeline', 'Unity.Timeline', 'DREAMERS_DIALOGUE_TIMELINE']
 ];
 
-for (const [file, name, dependency, externalAssembly] of optionalIntegrations) {
+for (const [file, name, dependency, externalAssembly, defineSymbol] of optionalIntegrations) {
   const definition = await readJson(path.join(packageRoot, file));
   assert.equal(definition.name, name, `${file} assembly name`);
   assert.ok(definition.references.includes('Dreamers.Dialogue.Runtime'), `${file} must depend on Runtime`);
   assert.ok(definition.references.includes(externalAssembly), `${file} must reference ${externalAssembly}`);
-  assert.ok(definition.versionDefines.some(versionDefine => versionDefine.name === dependency), `${file} must be dependency-gated`);
-  assert.ok(definition.defineConstraints.length > 0, `${file} must be excluded when its optional dependency is absent`);
+  const versionDefine = definition.versionDefines.find(candidate => candidate.name === dependency);
+  assert.ok(versionDefine, `${file} must define a symbol from ${dependency}`);
+  assert.equal(versionDefine.define, defineSymbol, `${file} dependency symbol`);
+  assert.ok(definition.defineConstraints.includes(defineSymbol), `${file} must be excluded when ${dependency} is absent`);
 }
 
 const testAssemblies = [
-  ['Tests/Runtime/Dreamers.Dialogue.Tests.asmdef', 'Dreamers.Dialogue.Tests', ['Dreamers.Dialogue.Runtime']],
-  ['Tests/Presentation/Dreamers.Dialogue.Presentation.Tests.asmdef', 'Dreamers.Dialogue.Presentation.Tests', [
-    'Dreamers.Dialogue.Runtime',
-    'Dreamers.Dialogue.Presentation.UIToolkit'
-  ]]
+  {
+    file: 'Tests/Runtime/Dreamers.Dialogue.Tests.asmdef',
+    name: 'Dreamers.Dialogue.Tests',
+    references: ['Dreamers.Dialogue.Runtime']
+  },
+  {
+    file: 'Tests/Presentation/Dreamers.Dialogue.Presentation.Tests.asmdef',
+    name: 'Dreamers.Dialogue.Presentation.Tests',
+    references: ['Dreamers.Dialogue.Runtime', 'Dreamers.Dialogue.Presentation.UIToolkit']
+  },
+  {
+    file: 'Tests/Integration/Dreamers.Dialogue.Entities.Tests.asmdef',
+    name: 'Dreamers.Dialogue.Entities.Tests',
+    references: ['Dreamers.Dialogue.Runtime', 'Dreamers.Dialogue.Entities', 'Unity.Entities'],
+    dependency: 'com.unity.entities',
+    defineSymbol: 'DREAMERS_DIALOGUE_ENTITIES'
+  },
+  {
+    file: 'Tests/Performance/Dreamers.Dialogue.PerformanceTests.asmdef',
+    name: 'Dreamers.Dialogue.PerformanceTests',
+    references: ['Dreamers.Dialogue.Runtime', 'Unity.PerformanceTesting'],
+    dependency: 'com.unity.test-framework.performance',
+    defineSymbol: 'DREAMERS_DIALOGUE_PERFORMANCE_TESTS'
+  }
 ];
 
-for (const [file, name, references] of testAssemblies) {
+for (const { file, name, references, dependency, defineSymbol } of testAssemblies) {
   const definition = await readJson(path.join(packageRoot, file));
   assert.equal(definition.name, name, `${file} assembly name`);
   assert.deepEqual(definition.references, references, `${file} references`);
   assert.deepEqual(definition.includePlatforms, ['Editor'], `${file} must only run in the Editor`);
+  assert.equal(definition.autoReferenced, false, `${file} must not be auto-referenced`);
   assert.ok(definition.defineConstraints.includes('UNITY_INCLUDE_TESTS'), `${file} must be test-only`);
   assert.ok(definition.optionalUnityReferences.includes('TestAssemblies'), `${file} must reference Unity Test Framework`);
+  if (dependency) {
+    const versionDefine = definition.versionDefines.find(candidate => candidate.name === dependency);
+    assert.ok(versionDefine, `${file} must define a symbol from ${dependency}`);
+    assert.equal(versionDefine.define, defineSymbol, `${file} dependency symbol`);
+    assert.ok(definition.defineConstraints.includes(defineSymbol), `${file} must be excluded when ${dependency} is absent`);
+  }
 }
 
 const testProjectRoot = path.join(repositoryRoot, 'Tests', 'PackageImportProject');
