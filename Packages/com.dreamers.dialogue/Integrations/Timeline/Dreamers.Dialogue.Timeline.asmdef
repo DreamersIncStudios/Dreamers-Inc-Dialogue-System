@@ -1,0 +1,25 @@
+{
+  "name": "Dreamers.Dialogue.Timeline",
+  "rootNamespace": "Dreamers.Dialogue.Timeline",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Unity.Timeline"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "DREAMERS_DIALOGUE_TIMELINE"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.timeline",
+      "expression": "1.0.0",
+      "define": "DREAMERS_DIALOGUE_TIMELINE"
+    }
+  ],
+  "noEngineReferences": false
+}

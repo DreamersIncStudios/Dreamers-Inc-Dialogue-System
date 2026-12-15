@@ -1,0 +1,25 @@
+{
+  "name": "Dreamers.Dialogue.Entities",
+  "rootNamespace": "Dreamers.Dialogue.Entities",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Unity.Entities"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "DREAMERS_DIALOGUE_ENTITIES"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.entities",
+      "expression": "1.0.0",
+      "define": "DREAMERS_DIALOGUE_ENTITIES"
+    }
+  ],
+  "noEngineReferences": false
+}

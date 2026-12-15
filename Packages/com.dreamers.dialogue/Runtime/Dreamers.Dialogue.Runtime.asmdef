@@ -1,0 +1,14 @@
+{
+  "name": "Dreamers.Dialogue.Runtime",
+  "rootNamespace": "Dreamers.Dialogue",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

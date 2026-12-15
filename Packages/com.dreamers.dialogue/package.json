@@ -1,0 +1,17 @@
+{
+  "name": "com.dreamers.dialogue",
+  "version": "0.1.0",
+  "displayName": "Dreamers Dialogue",
+  "description": "A Unity 6 dialogue framework foundation with isolated runtime, editor, presentation, and optional integration assemblies.",
+  "unity": "6000.0",
+  "documentationUrl": "https://github.com/DreamersIncStudios/Dreamers-Inc-Dialogue-System/tree/main/Packages/com.dreamers.dialogue/Documentation~",
+  "licensesUrl": "https://github.com/DreamersIncStudios/Dreamers-Inc-Dialogue-System/blob/main/Packages/com.dreamers.dialogue/LICENSE.md",
+  "keywords": [
+    "dialogue",
+    "graph",
+    "runtime"
+  ],
+  "author": {
+    "name": "Dreamers Inc"
+  }
+}

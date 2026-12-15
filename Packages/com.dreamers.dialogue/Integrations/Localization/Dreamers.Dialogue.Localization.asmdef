@@ -1,0 +1,25 @@
+{
+  "name": "Dreamers.Dialogue.Localization",
+  "rootNamespace": "Dreamers.Dialogue.Localization",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Unity.Localization"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "DREAMERS_DIALOGUE_LOCALIZATION"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.localization",
+      "expression": "1.0.0",
+      "define": "DREAMERS_DIALOGUE_LOCALIZATION"
+    }
+  ],
+  "noEngineReferences": false
+}

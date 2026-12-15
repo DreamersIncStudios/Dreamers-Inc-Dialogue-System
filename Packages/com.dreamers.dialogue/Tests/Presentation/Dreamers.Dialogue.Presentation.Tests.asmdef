@@ -1,0 +1,24 @@
+{
+  "name": "Dreamers.Dialogue.Presentation.Tests",
+  "rootNamespace": "Dreamers.Dialogue.Presentation.Tests",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Dreamers.Dialogue.Presentation.UIToolkit"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ]
+}

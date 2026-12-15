@@ -1,0 +1,26 @@
+{
+  "name": "Dreamers.Dialogue.InputSystem",
+  "rootNamespace": "Dreamers.Dialogue.InputSystem",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Dreamers.Dialogue.Presentation.UIToolkit",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "DREAMERS_DIALOGUE_INPUT_SYSTEM"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.inputsystem",
+      "expression": "1.0.0",
+      "define": "DREAMERS_DIALOGUE_INPUT_SYSTEM"
+    }
+  ],
+  "noEngineReferences": false
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Dreamers.Dialogue.Presentation.UIToolkit",
+  "rootNamespace": "Dreamers.Dialogue.Presentation.UIToolkit",
+  "references": [
+    "Dreamers.Dialogue.Runtime"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

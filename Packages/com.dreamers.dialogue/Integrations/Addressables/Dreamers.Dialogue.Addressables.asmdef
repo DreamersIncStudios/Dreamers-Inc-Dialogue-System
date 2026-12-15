@@ -1,0 +1,25 @@
+{
+  "name": "Dreamers.Dialogue.Addressables",
+  "rootNamespace": "Dreamers.Dialogue.Addressables",
+  "references": [
+    "Dreamers.Dialogue.Runtime",
+    "Unity.Addressables"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [
+    "DREAMERS_DIALOGUE_ADDRESSABLES"
+  ],
+  "versionDefines": [
+    {
+      "name": "com.unity.addressables",
+      "expression": "1.0.0",
+      "define": "DREAMERS_DIALOGUE_ADDRESSABLES"
+    }
+  ],
+  "noEngineReferences": false
+}
